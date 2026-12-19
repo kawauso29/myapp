@@ -2,6 +2,7 @@ Rails.application.reloader.to_prepare do
   %w[
     SlackForwardToClaudeJob
     PicroCheckJob
+    AmebloCheckJob
     Linestamp::ComposeBrandPromptJob
     Linestamp::ComposePackSheetPromptJob
     Linestamp::ComposeStampPromptsJob

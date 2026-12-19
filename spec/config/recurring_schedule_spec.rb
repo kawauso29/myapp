@@ -14,6 +14,11 @@ RSpec.describe "recurring schedule config" do
     expect(config.dig(:production, :picro_check, :schedule)).to eq("*/15 * * * *")
   end
 
+  it "runs ameblo_check every minute in production" do
+    expect(config.dig(:production, :ameblo_check, :class)).to eq("AmebloCheckJob")
+    expect(config.dig(:production, :ameblo_check, :schedule)).to eq("* * * * *")
+  end
+
   it "clears SolidQueue finished jobs every hour" do
     entry = config.dig(:production, :clear_solid_queue_finished_jobs)
     expect(entry[:command]).to include("clear_finished_in_batches")

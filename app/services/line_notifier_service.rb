@@ -16,6 +16,13 @@ class LineNotifierService
     Rails.logger.info("[LineNotifierService] #{messages.size}件通知送信完了（#{send_method_label}）")
   end
 
+  # 任意のテキストを Picro と同じ送信先に送る（AmebloCheckJob などから利用）
+  def notify_text(text)
+    response = send_line_message(text)
+    Rails.logger.info("[LineNotifierService] #{send_method_label}: code=#{response.code} body=#{response.body}")
+    raise "LINE #{send_method_label}失敗: code=#{response.code} body=#{response.body}" unless response.code == "200"
+  end
+
   private
 
   def send_line_message(text)
