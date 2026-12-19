@@ -18,3 +18,8 @@ production:
     class: PicroCheckJob
     queue: default
     schedule: "*/15 * * * *"
+
+  ameblo_check:
+    class: AmebloCheckJob
+    queue: default
+    schedule: "* * * * *"
